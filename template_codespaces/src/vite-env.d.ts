@@ -5,6 +5,6 @@ import { nodePolyfills } from 'vite-plugin-node-polyfills';
 export default defineConfig({
   plugins: [
     react(),
-    nodePolyfills(), // 👈 Esto inyectará Buffer y todo lo necesario automáticamente
+    nodePolyfills(), // Esto inyectará Buffer y todo lo necesario automáticamente
   ],
 });

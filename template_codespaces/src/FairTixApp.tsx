@@ -28,10 +28,10 @@ export const FairTixApp: React.FC = () => {
                 const allEvents = await getEvents();
                 setEvents(allEvents || []);
             } else if (view === 'vault') {
-                // --- FIX CRÍTICO: CARGAMOS LOS TICKETS REALES --- 🛠️
+                // --- FIX CRÍTICO: CARGAMOS LOS TICKETS REALES ---
                 // Eliminamos el setTickets([]) que borraba todo.
                 const myTickets = await getMyTickets();
-                console.log("🔥 APP SYNC: Tickets cargados en la bóveda:", myTickets.length);
+                console.log("APP SYNC: Tickets cargados en la bóveda:", myTickets.length);
                 setTickets(myTickets || []);
             }
         } catch (err) {

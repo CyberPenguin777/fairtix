@@ -2,13 +2,13 @@
 set -e
 
 echo "========================================"
-echo "🚀 Configurando entorno Solana local"
+echo "Configurando entorno Solana local"
 echo "========================================"
 
 
 # Verificar si estamos en Linux/Mac
 if [[ "$OSTYPE" != "linux-gnu"* && "$OSTYPE" != "darwin"* ]]; then
-    echo "⚠️  Este script está diseñado para Linux/Mac. Para Windows usa WSL2."
+    echo " Este script está diseñado para Linux/Mac. Para Windows usa WSL2."
     exit 1
 fi
 
@@ -54,12 +54,12 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
             openssl \
             systemd-libs
     else
-        echo "⚠️  Gestor de paquetes no soportado. Instala manualmente: curl, git, build-essential, libssl-dev"
+        echo " Gestor de paquetes no soportado. Instala manualmente: curl, git, build-essential, libssl-dev"
     fi
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     # macOS
     if ! command -v brew &> /dev/null; then
-        echo "🔧 Instalando Homebrew..."
+        echo "Instalando Homebrew..."
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     fi
     brew install curl git openssl pkg-config
@@ -75,7 +75,7 @@ if ! command -v rustc &> /dev/null; then
     curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh -s -- -y
     source "$HOME/.cargo/env"
 else
-    echo "✅ Rust ya instalado: $(rustc --version)"
+    echo "Rust ya instalado: $(rustc --version)"
 fi
 
 # Asegurar que cargo esté disponible en esta sesión
@@ -94,7 +94,7 @@ if ! command -v solana &> /dev/null; then
     echo 'export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"' >> ~/.bashrc
     echo 'export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"' >> ~/.profile
 else
-    echo "✅ Solana CLI ya instalado: $(solana --version)"
+    echo "Solana CLI ya instalado: $(solana --version)"
 fi
 
 # Asegurar PATH para esta sesión
@@ -121,7 +121,7 @@ if ! command -v nvm &> /dev/null; then
 else
     export NVM_DIR="$HOME/.nvm"
     [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-    echo "✅ NVM ya instalado"
+    echo "NVM ya instalado"
 fi
 
 # Instalar Node LTS si no está
@@ -129,7 +129,7 @@ if ! command -v node &> /dev/null; then
     nvm install --lts
     nvm use --lts
 else
-    echo "✅ Node.js ya instalado: $(node --version)"
+    echo "Node.js ya instalado: $(node --version)"
 fi
 
 # ========================================
@@ -141,7 +141,7 @@ echo "--- Instalando Yarn ---"
 if ! command -v yarn &> /dev/null; then
     npm install -g yarn
 else
-    echo "✅ Yarn ya instalado: $(yarn --version)"
+    echo "Yarn ya instalado: $(yarn --version)"
 fi
 
 # ========================================
@@ -159,7 +159,7 @@ if [ ! -f ~/.config/solana/id.json ]; then
     echo "========================================"
     solana-keygen new --no-bip39-passphrase --outfile ~/.config/solana/id.json
 else
-    echo "✅ Wallet ya existe"
+    echo "Wallet ya existe"
     echo "Dirección: $(solana address)"
 fi
 
@@ -174,7 +174,7 @@ npx -y create-solana-dapp@latest \
     "template_codespaces"
 
 echo "========================================"
-echo "✅ Entorno listo para usar!!! :D"
+echo "Entorno listo para usar!!! :D"
 echo "========================================"
 echo ""
 echo "Próximos pasos:"

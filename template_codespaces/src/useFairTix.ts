@@ -15,7 +15,7 @@ export function useFairTix() {
 
   // --- ALARMA DE SINCRONIZACIÓN ---
   // Si al cargar el componente ves este mensaje en consola, es que este archivo local está funcionando.
-  console.log("🚀 useFairTix.ts CARGADO EXITOSAMENTE!");
+  console.log("useFairTix.ts CARGADO EXITOSAMENTE!");
 
   const buyTicket = useCallback(async (eventPda: PublicKey, _eventData: any) => {
     if (!program || !provider?.wallet?.publicKey) throw new Error("Wallet no conectada.");
@@ -113,7 +113,7 @@ export function useFairTix() {
             return ownerKey && ownerKey.toBase58() === buyer.toBase58();
         });
         
-        console.log("🔥 BÓVEDA SYNC: Encontrados", myTicketsRaw.length, "tickets para", buyer.toBase58());
+        console.log("BÓVEDA SYNC: Encontrados", myTicketsRaw.length, "tickets para", buyer.toBase58());
 
         return myTicketsRaw.map((tc: any) => ({
             ...tc.account,
