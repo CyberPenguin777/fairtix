@@ -1,18 +1,20 @@
 # FairTix
 
-Un organizador registra un evento en Solana y puede comprobar la validez de una entrada en el acceso. El programa también admite la compra y reventa de boletos. La interfaz permite consultar los que pertenecen a una cuenta.
+FairTix permite comprar y revender boletos en Solana. Al ingresar al evento, el organizador puede comprobar la validez de cada entrada.
 
-## Simulación de compra
+[Probar la demostración](https://fairtix-demo-omega.vercel.app/)
 
-Abre [demo/index.html](demo/index.html) en tu navegador después de descargar el repositorio. Elige un evento y pulsa «Simular compra». El boleto aparece en «Mis boletos» hasta que lo elimines o recargues la página.
+[![Catálogo de eventos ficticios de FairTix](capturas/demo.png)](https://fairtix-demo-omega.vercel.app/)
 
-![Catálogo de eventos ficticios de FairTix](capturas/demo.png)
+Elige un evento y pulsa «Simular compra». El boleto aparecerá en «Mis boletos» hasta que recargues la página. La [demostración](demo/) funciona en el navegador sin conectar una cartera ni enviar transacciones a Solana.
 
-La simulación funciona sin cartera y sin conexión a Solana. Para publicarla en Vercel, selecciona `demo` como directorio raíz y `Other` como tipo de proyecto. No requiere variables de entorno.
+## Aplicación del hackatón
 
-## Prueba en la red de desarrollo
+Durante el hackatón de Solana con WayLearn desarrollé la [aplicación web](template_codespaces/) para operar en Devnet, la red de pruebas de Solana. El [programa de Anchor](template_codespaces/anchor/) registra los eventos y procesa las operaciones con boletos. Cada transacción requiere la firma de una cartera.
 
-Con Node.js y npm instalados, inicia la [aplicación web](template_codespaces/).
+## Ejecución local
+
+Instala Node.js y npm. Desde la raíz del repositorio, ejecuta los siguientes comandos.
 
 ```bash
 cd template_codespaces
@@ -20,6 +22,6 @@ npm ci
 npm run dev
 ```
 
-Abre la dirección que indique Vite. Para probar operaciones usa una cartera de prueba en Devnet y comprueba que el identificador de la aplicación coincida con el [programa de Anchor](template_codespaces/anchor/) desplegado en esa red.
+Abre la dirección que indique Vite. Antes de firmar, confirma que la cartera esté en Devnet y que el identificador del programa coincida con el desplegado en esa red. Usa una cartera de prueba sin fondos reales. Nunca introduzcas tu frase de recuperación en la aplicación.
 
-Pedro Cauich · Solana Hackathon con WayLearn
+Pedro Cauich
