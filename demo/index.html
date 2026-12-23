@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FairTix · Demostración</title>
+<title>Demostración de FairTix</title>
 <style>
 *{box-sizing:border-box}body{background:#09090e;color:#fcfbff;font:16px system-ui;margin:0 auto;padding:3vw;max-width:1240px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #32313f;padding-bottom:24px}strong{font-size:27px}small{color:#64ebc0;letter-spacing:1px}button{font:inherit;font-weight:600;color:white;background:#292938;border:0;border-radius:12px;padding:12px 18px;cursor:pointer}button:hover,button.active{background:#7142cb}h1{font-size:clamp(32px,5vw,60px);letter-spacing:-.05em;margin:60px 0 8px}p{color:#b9b6c9;line-height:1.6;margin:8px 0 24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;margin-top:36px}article{background:#15151f;border:1px solid #343243;border-radius:22px;overflow:hidden}section{padding:22px}h2{margin:10px 0 0;letter-spacing:-.03em}footer{border-top:1px dashed #454258;padding-top:20px}svg{width:100%;display:block}aside{margin-top:30px;color:#aaa6bf}b{font-size:18px}
 </style>
-<header><strong>◈ FairTix</strong><nav><button class="active" id="all">Eventos</button><button id="mine">Mis boletos</button></nav><small>DEMO · SIN CARTERA</small></header>
+<header><strong>◈ FairTix</strong><nav><button class="active" id="all">Eventos</button><button id="mine">Mis boletos</button></nav><small>Demo sin cartera</small></header>
 <h1>Próximos eventos</h1><p>Elige un evento para simular una compra. Los precios son ficticios y no se realizan cobros.</p>
-<main></main><aside aria-live="polite"></aside>
+<main></main><aside style="white-space:pre-line" aria-live="polite"></aside>
 <script>
 const events=[['Pulso nocturno','Mérida','12 MAR','0.25','#af65ff'],['Mar de luz','Progreso','22 ABR','0.18','#32dcc2'],['Órbita sonora','Valladolid','09 MAY','0.32','#ff785f']]
 const tickets=new Set(),q=s=>document.querySelector(s)
@@ -18,12 +18,12 @@ function draw(){
  q('main').innerHTML=events.map(([name,city,date,price,color],i)=>{
  if(vault&&!tickets.has(i))return ''
  const lines=Array.from({length:42},(_,j)=>'<ellipse cx="200" cy="108" rx="'+(65+j*3)+'" ry="'+(18+j*1.65)+'" transform="rotate('+(j*(i+1)*1.9+i*38)+' 200 108)"/>').join('')
- return `<article><svg aria-hidden="true" viewBox="0 0 400 215" style="background:radial-gradient(circle,${color}66,#11101a)" fill="none" stroke="${color}">${lines}</svg><section><small>${date} · ${city}</small><h2>${name}</h2><p>${tickets.has(i)?'Boleto de prueba':'Entrada general'}</p><footer><b>${price} SOL</b><button data-id="${i}">${vault?'Eliminar':tickets.has(i)?'Ver boleto':'Simular compra'}</button></footer></section></article>`
+ return `<article><svg aria-hidden="true" viewBox="0 0 400 215" style="background:radial-gradient(circle,${color}66,#11101a)" fill="none" stroke="${color}">${lines}</svg><section><small>${date}<br>${city}</small><h2>${name}</h2><p>${tickets.has(i)?'Boleto de prueba':'Entrada general'}</p><footer><b>${price} SOL</b><button data-id="${i}">${vault?'Eliminar':tickets.has(i)?'Ver boleto':'Simular compra'}</button></footer></section></article>`
  }).join('')||(vault?'Todavía no tienes boletos.':'')
  q('aside').textContent='La simulación se reinicia al recargar la página.'
 }
 q('#all').onclick=()=>{vault=false;draw()}
 q('#mine').onclick=()=>{vault=true;draw()}
-q('main').onclick=e=>{if(!e.target.matches('button'))return;const i=Number(e.target.dataset.id);if(vault)tickets.delete(i);else if(tickets.has(i))vault=true;else tickets.add(i);draw();q('aside').textContent=events[i][0]+(tickets.has(i)?' · Boleto disponible en Mis boletos.':' · Boleto eliminado.')}
+q('main').onclick=e=>{if(!e.target.matches('button'))return;const i=Number(e.target.dataset.id);if(vault)tickets.delete(i);else if(tickets.has(i))vault=true;else tickets.add(i);draw();q('aside').textContent=events[i][0]+(tickets.has(i)?'\nBoleto disponible en Mis boletos.':'\nBoleto eliminado.')}
 draw()
 </script></html>
